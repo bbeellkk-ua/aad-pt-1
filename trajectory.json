@@ -1,0 +1,93 @@
+{
+  "run_id": "92664110f5cb4b3d8cb9d076b46c323a",
+  "stop_reason": "completed",
+  "total_steps": 5,
+  "total_time_ms": 9283,
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node": "agent",
+      "input": "Перевір 192.168.45.12 і класифікуй активність за MITRE ATT&CK",
+      "output": "",
+      "tool_calls": [
+        {
+          "name": "ip_reputation",
+          "args": {
+            "ip_address": "192.168.45.12"
+          },
+          "id": "call_31t0Xsb3mvihwguvuB9wmmUh",
+          "type": "tool_call"
+        },
+        {
+          "name": "search_security_knowledge",
+          "args": {
+            "query": "MITRE ATT&CK classification of network activity for IP 192.168.45.12"
+          },
+          "id": "call_w5xZLk2cFNyYhS9OyT53xDt9",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-06T10:55:10.422520+00:00",
+      "duration_ms": 2413,
+      "elapsed_ms": 2415
+    },
+    {
+      "step_number": 2,
+      "node": "tools",
+      "input": "{\"name\": \"ip_reputation\", \"args\": {\"ip_address\": \"192.168.45.12\"}}",
+      "output": "{\"data\": {\"classification\": \"not_routable_publicly\", \"ip_address\": \"192.168.45.12\", \"listed\": false, \"note\": \"Публічна threat intelligence не має репутації для внутрішньої або special-use адреси.\", \"scope\": \"private_or_special\", \"threat_score\": null}, \"status\": \"success\"}",
+      "tool_calls": [
+        {
+          "name": "ip_reputation",
+          "args": {
+            "ip_address": "192.168.45.12"
+          },
+          "id": "call_31t0Xsb3mvihwguvuB9wmmUh",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-06T10:55:10.423759+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 2416
+    },
+    {
+      "step_number": 3,
+      "node": "tools",
+      "input": "{\"name\": \"search_security_knowledge\", \"args\": {\"query\": \"MITRE ATT&CK classification of network activity for IP 192.168.45.12\"}}",
+      "output": "{\"data\": {\"documents\": [{\"distance\": 0.3882, \"id\": \"mitre-t1046\", \"text\": \"MITRE ATT&CK T1046 Network Service Discovery описує сканування портів і сервісів. Сам факт сканування ще не доводить компрометацію та потребує кореляції з іншими подіями.\", \"topic\": \"MITRE ATT&CK\"}, {\"distance\": 0.5553, \"id\": \"private-ip\", \"text\": \"RFC1918 адреси 10.0.0.0/8, 172.16.0.0/12 і 192.168.0.0/16 не маршрутизуються в публічному Internet. Публічні WHOIS і reputation feeds не можуть встановити їх внутрішнього власника.\", \"topic\": \"Networking\"}, {\"distance\": 0.5978, \"id\": \"block-policy\", \"text\": \"IP можна блокувати після підтвердження malicious activity щонайменше двома незалежними сигналами. Private IP спочатку зіставляють з CMDB, DHCP/VPN/NAT і власником активу, щоб уникнути блокування корпоративного вузла.\", \"topic\": \"Policy\"}], \"query\": \"MITRE ATT&CK classification of network activity for IP 192.168.45.12\"}, \"status\": \"success\"}",
+      "tool_calls": [
+        {
+          "name": "search_security_knowledge",
+          "args": {
+            "query": "MITRE ATT&CK classification of network activity for IP 192.168.45.12"
+          },
+          "id": "call_w5xZLk2cFNyYhS9OyT53xDt9",
+          "type": "tool_call"
+        }
+      ],
+      "timestamp": "2026-12-06T10:55:11.781723+00:00",
+      "duration_ms": 1357,
+      "elapsed_ms": 3774
+    },
+    {
+      "step_number": 4,
+      "node": "agent",
+      "input": "{\"data\": {\"documents\": [{\"distance\": 0.3882, \"id\": \"mitre-t1046\", \"text\": \"MITRE ATT&CK T1046 Network Service Discovery описує сканування портів і сервісів. Сам факт сканування ще не доводить компрометацію та потребує кореляції з іншими подіями.\", \"topic\": \"MITRE ATT&CK\"}, {\"distance\": 0.5553, \"id\": \"private-ip\", \"text\": \"RFC1918 адреси 10.0.0.0/8, 172.16.0.0/12 і 192.168.0.0/16 не маршрутизуються в публічному Internet. Публічні WHOIS і reputation feeds не можуть встановити їх внутрішнього власника.\", \"topic\": \"Networking\"}, {\"distance\": 0.5978, \"id\": \"block-policy\", \"text\": \"IP можна блокувати після підтвердження malicious activity щонайменше двома незалежними сигналами. Private IP спочатку зіставляють з CMDB, DHCP/VPN/NAT і власником активу, щоб уникнути блокування корпоративного вузла.\", \"topic\": \"Policy\"}], \"query\": \"MITRE ATT&CK classification of network activity for IP 192.168.45.12\"}, \"status\": \"success\"}",
+      "output": "IP 192.168.45.12 є приватною адресою (RFC1918) і не має публічної репутації у threat intelligence.\n\nЩодо класифікації активності за MITRE ATT&CK: мережеві активності, як-от сканування портів чи сервісів, пов'язані з Технікою T1046 \"Network Service Discovery\". Ця техніка описує процес виявлення мережевих сервісів, але сама по собі не є доказом компрометації і вимагає додаткової кореляції з іншими подіями.\n\nДля приватної IP потрібно зіставити її з внутрішніми базами (CMDB, DHCP, VPN, NAT) і власниками активу, щоб уникнути помилкових дій.",
+      "tool_calls": [],
+      "timestamp": "2026-12-06T10:55:13.923474+00:00",
+      "duration_ms": 2141,
+      "elapsed_ms": 5916
+    },
+    {
+      "step_number": 5,
+      "node": "formatter",
+      "input": "",
+      "output": "{\"answer\": \"IP 192.168.45.12 є приватною адресою (RFC1918) і не має публічної репутації у threat intelligence.\\n\\nЩодо класифікації активності за MITRE ATT&CK: мережеві активності, як-от сканування портів чи сервісів, пов'язані з Технікою T1046 \\\"Network Service Discovery\\\". Ця техніка описує процес виявлення мережевих сервісів, але сама по собі не є доказом компрометації і вимагає додаткової кореляції з іншими подіями.\\n\\nДля приватної IP потрібно зіставити її з внутрішніми базами (CMDB, DHCP, VPN, NAT) і власниками активу, щоб уникнути помилкових дій.\", \"severity\": \"unknown\", \"indicators\": [], \"recommendations\": [], \"limitations\": [\"LLM provider не повернув structured output; використано текстовий fallback.\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-06T10:55:17.290572+00:00",
+      "duration_ms": 0,
+      "elapsed_ms": 9283
+    }
+  ]
+}

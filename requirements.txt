@@ -1,0 +1,8 @@
+langgraph>=0.2.60,<0.4
+langgraph-checkpoint-sqlite>=2.0,<4
+langchain-core>=0.3.30,<0.4
+langchain-openai>=0.2.14,<0.4
+chromadb>=0.5.23,<2
+pydantic>=2.9,<3
+python-dotenv>=1.0,<2
+pytest>=8,<9

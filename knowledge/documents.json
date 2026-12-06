@@ -1,0 +1,14 @@
+[
+  {"id":"owasp-a01","topic":"OWASP","text":"OWASP A01 Broken Access Control вимагає deny-by-default, перевірки авторизації на сервері та журналювання відмов. IP-блокування є лише тимчасовим компенсуючим контролем."},
+  {"id":"mitre-t1046","topic":"MITRE ATT&CK","text":"MITRE ATT&CK T1046 Network Service Discovery описує сканування портів і сервісів. Сам факт сканування ще не доводить компрометацію та потребує кореляції з іншими подіями."},
+  {"id":"mitre-ta0001","topic":"MITRE ATT&CK","text":"Тактика Initial Access TA0001 охоплює спроби отримати початковий доступ, зокрема експлуатацію public-facing application T1190 та valid accounts T1078."},
+  {"id":"mitre-ta0011","topic":"MITRE ATT&CK","text":"Тактика Command and Control TA0011 описує зв'язок скомпрометованої системи з інфраструктурою атакувальника. Періодичні outbound-з'єднання слід корелювати з DNS, proxy та EDR."},
+  {"id":"soc-triage","topic":"Incident Response","text":"SOC triage починається з валідації alert, визначення asset owner, критичності активу, часової шкали та збереження доказів. Severity не можна визначати лише за одним IP reputation score."},
+  {"id":"containment","topic":"Incident Response","text":"Перед containment аналітик оцінює business impact і можливість втрати доказів. Блокування джерела погоджує людина, а дія повинна мати причину, строк, owner і rollback."},
+  {"id":"block-policy","topic":"Policy","text":"IP можна блокувати після підтвердження malicious activity щонайменше двома незалежними сигналами. Private IP спочатку зіставляють з CMDB, DHCP/VPN/NAT і власником активу, щоб уникнути блокування корпоративного вузла."},
+  {"id":"cvss","topic":"CVSS","text":"CVSS Base Score вимірює технічну тяжкість вразливості, але не ризик конкретного інциденту. Environmental context, exposure, exploitability та business impact можуть змінити пріоритет."},
+  {"id":"network-attacks","topic":"Network Security","text":"Типові мережеві атаки включають reconnaissance, brute force, exploitation, lateral movement, command and control та exfiltration. Класифікація потребує часової кореляції indicators."},
+  {"id":"false-positive","topic":"SOC Quality","text":"False positive можливий для vulnerability scanner, monitoring node, CDN, NAT gateway або authorized penetration test. Перед блокуванням перевіряють allowlist, change calendar та власника адреси."},
+  {"id":"evidence","topic":"Incident Response","text":"Аудитована траєкторія має фіксувати UTC timestamp, вхідні аргументи, результати tools, помилки, тривалість і рішення людини. Секрети та персональні дані слід мінімізувати."},
+  {"id":"private-ip","topic":"Networking","text":"RFC1918 адреси 10.0.0.0/8, 172.16.0.0/12 і 192.168.0.0/16 не маршрутизуються в публічному Internet. Публічні WHOIS і reputation feeds не можуть встановити їх внутрішнього власника."}
+]
